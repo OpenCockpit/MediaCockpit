@@ -1,5 +1,7 @@
 # What the screens of the picture editor have in common: the place of the picture, the picture, the line in the header and the toast.
 # The screen puts the picture into the body, in its own size.
+- param: {name: "width"}
+- param: {name: "height"}
 - widget:
     name: "body"
     position: "$window_full_body_x,$window_full_body_y"
