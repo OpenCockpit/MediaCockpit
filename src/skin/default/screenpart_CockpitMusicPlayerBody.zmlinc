@@ -6,8 +6,9 @@
 - table:
     width: "$width"
     height: "$height"
-    columns: [760, 40, "*"]
+    columns: [760, "*"]
     rows: [70, 6, 48, 6, 40, 4, 40, 22, 40, 34, 12, 8, 40, 20, 40, 15, "*"]
+    spacing: "40,0"
     body:
       - row:
           # the cover (or the music icon) on its card
@@ -31,7 +32,6 @@
                     position: "190,190"
                     size: "380,380"
                     zPosition: "3"
-          - cell: {rowspan: 17}
           # what is playing: the title
           - cell:
               children:
