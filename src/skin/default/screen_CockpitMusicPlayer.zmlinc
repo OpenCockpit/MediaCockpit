@@ -4,8 +4,8 @@ screen:
   position: "fill"
   resolution: "1920,1080"
   children:
-    - xmlinc:
-        file: "screenpart_Window.ymlinc"
+    - include:
+        file: "screenpart_Window"
         position: "center"
         width: "$window_full_width"
         height: "$window_full_height"
@@ -19,8 +19,8 @@ screen:
         transparent: "1"
         valign: "center"
         zPosition: "21"
-    - xmlinc:
-        file: "screenpart_CockpitMusicPlayerBody.ymlinc"
+    - include:
+        file: "screenpart_CockpitMusicPlayerBody"
         position: "$window_full_body_x,$window_full_body_y"
         width: "$window_full_body_width"
         height: "$window_full_body_height"

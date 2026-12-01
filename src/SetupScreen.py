@@ -7,13 +7,17 @@ from Screens.Setup import Setup
 from .__init__ import _
 from .Version import PLUGIN
 from .Debug import log_levels, setLogLevel
+from .DirectorySetup import DirectorySetup
 
 
-class SetupScreen(Setup):
+class SetupScreen(DirectorySetup, Setup):
 
     def __init__(self, session):
         Setup.__init__(self, session, setup="mediacockpit", plugin="Extensions/MediaCockpit", PluginLanguageDomain=PLUGIN)
         self.setTitle(PLUGIN + " - " + _("Setup"))
+
+    def directoryBookmarks(self):
+        return config.plugins.mediacockpit.bookmarks
 
     def keySave(self):
         setLogLevel(log_levels[config.plugins.mediacockpit.debug_log_level.value])

@@ -6,7 +6,6 @@ import os
 import glob
 from Screens.Screen import Screen
 from Screens.HelpMenu import HelpableScreen
-from Screens.LocationBox import LocationBox
 from Screens.MessageBox import MessageBox
 from Screens.ChoiceBox import ChoiceBox
 from Components.ActionMap import HelpableActionMap
@@ -45,6 +44,7 @@ from .FileManagerProgress import FileManagerProgress
 from .Menu import Menu
 from .PlaylistEditor import PlaylistEditor
 from .SetupScreen import SetupScreen
+from .DirectorySetup import SYSTEM_DIRS, openDirectoryBrowser
 
 
 MEDIA_NAMES = {MDC_MEDIA_TYPE_DIR: DIR, MDC_MEDIA_TYPE_UP: UP, MDC_MEDIA_TYPE_PLAYLIST: PLAYLIST, MDC_MEDIA_TYPE_PICTURE: PICTURE,
@@ -589,21 +589,9 @@ class MediaCockpit(Screen, Tiles, Menu, PlaylistEditor, HelpableScreen):
                     self.setTilesCursor, MediaInfo, self, self.file_list, self.file_index)
 
     def selectDirectory(self, callback, title):
-        logger.debug("bookmarks: %s",
-                     config.plugins.mediacockpit.bookmarks.value)
-        self.session.openWithCallback(
-            callback,
-            LocationBox,
-            windowTitle=title,
-            text=_("Select directory"),
-            currDir=config.plugins.mediacockpit.bookmarks.value[0],
-            bookmarks=config.plugins.mediacockpit.bookmarks,
-            autoAdd=False,
-            editDir=True,
-            inhibitDirs=["/bin", "/boot", "/dev", "/etc", "/home",
-                         "/lib", "/proc", "/run", "/sbin", "/sys", "/usr", "/var"],
-            minFree=None
-        )
+        logger.debug("bookmarks: %s", config.plugins.mediacockpit.bookmarks.value)
+        openDirectoryBrowser(self.session, callback, title, current=config.plugins.mediacockpit.bookmarks.value[0], bookmarks=config.plugins.mediacockpit.bookmarks,
+                             inhibitDirs=SYSTEM_DIRS)
 
     def openConfigScreen(self):
         logger.info("...")

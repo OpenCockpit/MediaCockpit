@@ -24,8 +24,8 @@ screen:
         position: "-4,-4"
         size: "1920,1080"
         zPosition: "32"
-    - xmlinc:
-        file: "screenpart_Window.ymlinc"
+    - include:
+        file: "screenpart_Window"
         position: "center"
         width: "$window_full_width"
         height: "$window_full_height"
