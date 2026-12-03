@@ -65,6 +65,12 @@ RULES = [
          note="a running slideshow with transitions shows its header line as a toast"),
     rule("OK", facts={"video": IDLE}, when={"chrome": SHOWN}, do=("hide_chrome", "hide_toast"), to={"chrome": HIDDEN}),
 
+    # DOWN and UP: the picture as wide as the screen, scrolled down and up. Only for a picture that is higher than the screen then.
+    rule("DOWN", facts={"run": STOPPED, "content": PICTURE}, when={"chrome": SHOWN}, do=("hide_chrome", "hide_toast", "scroll_down"),
+         to={"chrome": HIDDEN}),
+    rule("DOWN", facts={"run": STOPPED, "content": PICTURE}, do="scroll_down"),
+    rule("UP", facts={"run": STOPPED, "content": PICTURE}, do="scroll_up", note="at the top: the whole picture again"),
+
     # INFO
     rule("INFO", facts={"run": STOPPED, "content": (PICTURE, MOVIE)}, do="open_info", note="only while the slideshow is paused"),
 
@@ -82,7 +88,7 @@ RULES = [
 ]
 
 # The events a key can cause; the rest come from the slideshow and the widgets.
-KEY_EVENTS = ("OK", "INFO", "RED", "GREEN", "YELLOW", "BLUE", "MENU", "EXIT")
+KEY_EVENTS = ("OK", "UP", "DOWN", "INFO", "RED", "GREEN", "YELLOW", "BLUE", "MENU", "EXIT")
 
 
 def createPictureEditorMachine(owner, facts, log=None):

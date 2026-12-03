@@ -42,6 +42,30 @@ def loadPixmap(path, cached=False):
         return None
 
 
+# the GPU takes no texture with a longer side than this (GL_MAX_TEXTURE_SIZE): a bigger pixmap is loaded but stays invisible
+MAX_TEXTURE_SIDE = 4096
+
+# the scaled down copy of a picture that is bigger than that. Not one literal, as above.
+SCALED = "/tmp/.mediacockpit_scaled" + ".jpg"
+
+
+def loadPicture(path, width):
+    """A picture to be shown in a widget that scales it. One that the GPU cannot take (a scan) is scaled down first: to width, the
+    widest it is shown, as far as its height allows. Returns None if the file cannot be loaded."""
+    try:
+        with Image.open(path) as img:
+            if max(img.size) > MAX_TEXTURE_SIDE:
+                img.thumbnail((width, MAX_TEXTURE_SIDE), Image.BILINEAR)  # a JPEG is decoded at a fraction of its size
+                img.convert("RGB").save(SCALED, format="JPEG", quality=92)
+                try:
+                    return loadJPG(SCALED, 0)
+                finally:
+                    os.remove(SCALED)
+    except Exception as e:  # noqa: BLE001 - a format that PIL does not know is left to loadPixmap
+        logger.error("path: %s, e: %s", path, e)
+    return loadPixmap(path)
+
+
 # the thumbnail that is being loaded: written to RAM for a moment, one file for all. Not one literal: gitupdatepics takes a literal ending in
 # .png or .jpg for a picture of the skin.
 THUMBNAIL_JPG = "/tmp/.mediacockpit_thumbnail" + ".jpg"

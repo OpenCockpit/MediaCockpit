@@ -559,6 +559,12 @@ msgstr "Es gibt bereits eine Playlist mit diesem Namen."
 msgid "The entry is not in the playlist."
 msgstr "Der Eintrag ist nicht in der Playlist."
 
+msgid "Scroll up"
+msgstr "Nach oben scrollen"
+
+msgid "Full width and scroll down"
+msgstr "Volle Breite und nach unten scrollen"
+
 msgid "Log level"
 msgstr "Debug Log-Stufe"
 

@@ -129,6 +129,9 @@ Facts (what is looked up when an event comes in)
 | FAILED | any | - | image_hide, restore_picture, lcd_info, toast_video_failed | same | - |  |
 | OK | chrome=HIDDEN | video=IDLE | show_chrome | chrome=SHOWN | - | a running slideshow with transitions shows its header line as a toast |
 | OK | chrome=SHOWN | video=IDLE | hide_chrome, hide_toast | chrome=HIDDEN | - |  |
+| DOWN | chrome=SHOWN | run=STOPPED, content=PICTURE | hide_chrome, hide_toast, scroll_down | chrome=HIDDEN | - |  |
+| DOWN | any | run=STOPPED, content=PICTURE | scroll_down | same | - |  |
+| UP | any | run=STOPPED, content=PICTURE | scroll_up | same | - | at the top: the whole picture again |
 | INFO | any | run=STOPPED, content=PICTURE/MOVIE | open_info | same | - | only while the slideshow is paused |
 | RED | any | run=STOPPED, content=PICTURE | delete_picture | same | - | asks first; the picture is renamed to .del |
 | GREEN | any | run=STOPPED, content=PICTURE, editable=True | rotate_free | same | - | the screen PictureRotate |

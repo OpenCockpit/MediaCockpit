@@ -563,6 +563,12 @@ msgstr ""
 msgid "The entry is not in the playlist."
 msgstr ""
 
+msgid "Scroll up"
+msgstr ""
+
+msgid "Full width and scroll down"
+msgstr ""
+
 msgid "Log level"
 msgstr ""
 

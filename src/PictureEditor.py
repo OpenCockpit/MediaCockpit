@@ -25,7 +25,7 @@ from .__init__ import _
 from .MediaCockpitSummary import MediaCockpitSummary
 from .Debug import logger
 from .PictureUtils import getPicturePath, getExifData, rotatePicture, setExifOrientation
-from .PixmapUtils import loadPixmap
+from .PixmapUtils import loadPicture
 from .PictureEdit import isEditable, deletePicture
 from .PictureEditScreens import PictureRotate, PictureCrop
 from .FileManagerUtils import MDC_IDX_MEDIA, MDC_IDX_PATH
@@ -43,6 +43,7 @@ from .Version import ID, PLUGIN
 
 PICTURE_BACKGROUND = "md_surface_container_lowest"   # colour role of the skin: behind pictures that do not fill the screen
 INFO_TOAST_TIMEOUT = 5      # seconds the picture number and name stay on the screen
+SCROLL_STEPS = 10           # a press of UP or DOWN scrolls this part of the screen height
 
 
 class PictureEditor(Screen, Display, HelpableScreen):
@@ -58,6 +59,8 @@ class PictureEditor(Screen, Display, HelpableScreen):
         self.csel = csel
         self.sm = createPictureEditorMachine(self, self.facts, logger.info)
         self.info_line = ""     # number and name of the picture, what the header shows
+        self.pixmap_size = None     # width and height of the pixmap of the widget "picture"
+        self.scroll = None          # None: the whole picture is shown. Otherwise it is as wide as the screen, scrolled down this far
         self["key_red"] = Button(_("Delete"))
         self["key_green"] = Button(_("Rotate"))
         self["key_yellow"] = Button(_("Turn 90°"))
@@ -75,6 +78,8 @@ class PictureEditor(Screen, Display, HelpableScreen):
             "CockpitActions",
             {
                 "OK": (self.keyOk, _("Toggle buttons")),
+                "UPR": (self.keyUp, _("Scroll up")),
+                "DOWNR": (self.keyDown, _("Full width and scroll down")),
                 "INFO": (self.keyInfo, _("Information")),
                 "PLAY": (self.keyPlay, _("Play/Pause") + " " + _("Slideshow")),
                 "STOP": (self.keyStop, _("Stop video/slideshow")),
@@ -166,6 +171,12 @@ class PictureEditor(Screen, Display, HelpableScreen):
     def keyOk(self):
         self.sm.dispatch("OK")
 
+    def keyUp(self):
+        self.sm.dispatch("UP")
+
+    def keyDown(self):
+        self.sm.dispatch("DOWN")
+
     def keyInfo(self):
         self.sm.dispatch("INFO")
 
@@ -218,6 +229,7 @@ class PictureEditor(Screen, Display, HelpableScreen):
         look again when one is shown or hidden later, so buttons hidden at that time (the screen starts without the window) would
         leave the bar empty for good. While the picture covers the screen the bar is covered with it."""
         logger.info("...")
+        self.scroll = None
         body = self["body"].instance
         self["picture"].instance.resize(body.size())
         self["picture"].instance.move(body.position())
@@ -231,9 +243,7 @@ class PictureEditor(Screen, Display, HelpableScreen):
 
     def hideButtons(self):
         logger.info("...")
-        self["picture"].instance.resize(
-            eSize(self.desktop_size.width(), self.desktop_size.height()))
-        self["picture"].instance.move(ePoint(0, 0))
+        self.coverScreen()
         self["picture_background"].show()
         self["osd_info"].hide()
 
@@ -361,10 +371,47 @@ class PictureEditor(Screen, Display, HelpableScreen):
     def showPicture(self, path):
         logger.info("path: %s, index: %s", path, self.file_index)
         path = getPicturePath(path)
+        if self.scroll is not None:
+            self.coverScreen()      # a new picture is shown as a whole
+        self.pixmap_size = None
         self["picture"].instance.setPixmap(gPixmapPtr())
-        picture = loadPixmap(path)
+        picture = loadPicture(path, self.desktop_size.width())
         if picture:
             self["picture"].instance.setPixmap(picture)
+            self.pixmap_size = (picture.size().width(), picture.size().height())
+
+    def coverScreen(self):
+        """The widget "picture" over the whole screen: the picture as a whole."""
+        self.scroll = None
+        self["picture"].instance.resize(
+            eSize(self.desktop_size.width(), self.desktop_size.height()))
+        self["picture"].instance.move(ePoint(0, 0))
+
+    # scrolling: the widget "picture" is made as wide as the screen and higher than it, and moved up
+
+    def fullWidthHeight(self):
+        """The height of the picture when it is as wide as the screen."""
+        if not self.pixmap_size or not self.pixmap_size[0]:
+            return 0
+        return self.desktop_size.width() * self.pixmap_size[1] // self.pixmap_size[0]
+
+    def scrollTo(self, offset):
+        self.scroll = max(0, min(offset, self.fullWidthHeight() - self.desktop_size.height()))
+        self["picture"].instance.move(ePoint(0, -self.scroll))
+
+    def do_scroll_down(self):
+        """The first press: the picture as wide as the screen, its top. Then a step further down with every press."""
+        if self.scroll is not None:
+            self.scrollTo(self.scroll + self.desktop_size.height() // SCROLL_STEPS)
+        elif self.fullWidthHeight() > self.desktop_size.height():
+            self["picture"].instance.resize(eSize(self.desktop_size.width(), self.fullWidthHeight()))
+            self.scrollTo(0)
+
+    def do_scroll_up(self):
+        if self.scroll:
+            self.scrollTo(self.scroll - self.desktop_size.height() // SCROLL_STEPS)
+        elif self.scroll == 0:
+            self.coverScreen()
 
     def hidePicture(self):
         logger.info("...")
