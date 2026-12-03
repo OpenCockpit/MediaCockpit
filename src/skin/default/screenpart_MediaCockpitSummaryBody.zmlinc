@@ -1,0 +1,30 @@
+# the content of the screen MediaCockpitSummary
+- param: {name: "width"}
+- param: {name: "height"}
+- table:
+    width: "$width"
+    height: "$height"
+    columns: ["*"]
+    rows: ["*"]
+    body:
+      - row:
+          - cell:
+              children:
+                - widget:
+                    font: "$F_bigger"
+                    halign: "center"
+                    position: "0,0"
+                    render: "Label"
+                    size: "$screen_width-4,75"
+                    source: "parent.lcd_title"
+                    transparent: "1"
+                    valign: "top"
+                - widget:
+                    font: "$F_bigger"
+                    halign: "center"
+                    position: "0,75"
+                    render: "Label"
+                    size: "$screen_width-4,$screen_height-75"
+                    source: "parent.lcd_info"
+                    transparent: "1"
+                    valign: "center"

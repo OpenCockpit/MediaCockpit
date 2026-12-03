@@ -1,0 +1,32 @@
+# the content of the screen PictureEditor besides its body
+- param: {name: "width"}
+- param: {name: "height"}
+- table:
+    width: "$width"
+    height: "$height"
+    columns: ["*"]
+    rows: ["*"]
+    body:
+      - row:
+          - cell:
+              children:
+                # The pictures. A screen with position fill shifts everything by 4,4 (the window is placed at 4,4): -4,-4 puts them on the whole screen.
+                # They are above every part of the full size window: while a slideshow runs they cover all of it, the screen is the picture.
+                # With the buttons shown the picture is smaller (it is placed in "body") and the header with the clock and the footer with
+                # the keys are visible, as in the other screens.
+                - widget:
+                    name: "picture_background"
+                    position: "-4,-4"
+                    size: "1920,1080"
+                    zPosition: "30"
+                - widget:
+                    name: "picture"
+                    position: "-4,-4"
+                    scaleFlags: "scaleCenter"
+                    size: "1920,1080"
+                    zPosition: "31"
+                - widget:
+                    name: "image"
+                    position: "-4,-4"
+                    size: "1920,1080"
+                    zPosition: "32"

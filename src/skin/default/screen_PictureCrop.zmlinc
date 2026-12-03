@@ -15,36 +15,8 @@ screen:
         position: "0,0"
         width: "$screen_width"
         height: "$screen_height"
-    # The frame of the crop: the dimmed picture outside of it, and its border. The screen moves and resizes them.
-    - widget:
-        backgroundColor: "md_scrim"
-        name: "dim_top"
+    - include:
+        file: "screenpart_PictureCropOverlayBody"
         position: "0,0"
-        size: "0,0"
-        zPosition: "33"
-    - widget:
-        backgroundColor: "md_scrim"
-        name: "dim_bottom"
-        position: "0,0"
-        size: "0,0"
-        zPosition: "33"
-    - widget:
-        backgroundColor: "md_scrim"
-        name: "dim_left"
-        position: "0,0"
-        size: "0,0"
-        zPosition: "33"
-    - widget:
-        backgroundColor: "md_scrim"
-        name: "dim_right"
-        position: "0,0"
-        size: "0,0"
-        zPosition: "33"
-    - widget:
-        borderColor: "md_primary"
-        borderWidth: "3"
-        name: "frame"
-        position: "0,0"
-        size: "0,0"
-        transparent: "1"
-        zPosition: "34"
+        width: "$screen_width"
+        height: "$screen_height"

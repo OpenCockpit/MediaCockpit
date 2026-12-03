@@ -1,0 +1,45 @@
+# the content of the screen PictureCrop besides its body
+- param: {name: "width"}
+- param: {name: "height"}
+- table:
+    width: "$width"
+    height: "$height"
+    columns: ["*"]
+    rows: ["*"]
+    body:
+      - row:
+          - cell:
+              children:
+                # The frame of the crop: the dimmed picture outside of it, and its border. The screen moves and resizes them.
+                - widget:
+                    backgroundColor: "md_scrim"
+                    name: "dim_top"
+                    position: "0,0"
+                    size: "0,0"
+                    zPosition: "33"
+                - widget:
+                    backgroundColor: "md_scrim"
+                    name: "dim_bottom"
+                    position: "0,0"
+                    size: "0,0"
+                    zPosition: "33"
+                - widget:
+                    backgroundColor: "md_scrim"
+                    name: "dim_left"
+                    position: "0,0"
+                    size: "0,0"
+                    zPosition: "33"
+                - widget:
+                    backgroundColor: "md_scrim"
+                    name: "dim_right"
+                    position: "0,0"
+                    size: "0,0"
+                    zPosition: "33"
+                - widget:
+                    borderColor: "md_primary"
+                    borderWidth: "3"
+                    name: "frame"
+                    position: "0,0"
+                    size: "0,0"
+                    transparent: "1"
+                    zPosition: "34"
