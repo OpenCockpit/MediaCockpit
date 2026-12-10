@@ -1,0 +1,257 @@
+# The body of the music player in the full size window: the cover (or the music icon) on a card on the left; on the right a
+# row for what is playing (title, artist, album, details), the play state with shuffle and repeat, the position in the song,
+# what comes next and the queue (and a row for each space between them)
+- param: {name: "width"}
+- param: {name: "height"}
+- table:
+    width: "$width"
+    height: "$height"
+    columns: [760, "*"]
+    rows: [70, 6, 48, 6, 40, 4, 40, 22, 40, 34, 12, 8, 40, 20, 40, 15, "*"]
+    spacing: "40,0"
+    body:
+      - row:
+          # the cover (or the music icon) on its card
+          - cell:
+              rowspan: 17
+              children:
+                - eLabel:
+                    backgroundColor: "md_surface_container_high"
+                    cornerRadius: "$radius_window"
+                    position: "0,0"
+                    size: "760,760"
+                    zPosition: "1"
+                - widget:
+                    name: "cover"
+                    position: "0,0"
+                    size: "760,760"
+                    zPosition: "2"
+                - table:
+                    columns: [380]
+                    rows: [380]
+                    padding: "190,0,190,0"
+                    body:
+                      - row:
+                          - cell:
+                              children:
+                                - widget:
+                                    alphatest: "blend"
+                                    name: "icon"
+                                    zPosition: "3"
+          # what is playing: the title
+          - cell:
+              children:
+                - widget:
+                    font: "$md_headline_medium"
+                    foregroundColor: "md_on_surface"
+                    halign: "left"
+                    name: "song_title"
+                    noWrap: "1"
+                    transparent: "1"
+                    valign: "center"
+                    zPosition: "2"
+      - row:
+          - cell: {}
+      - row:
+          # the artist
+          - cell:
+              children:
+                - widget:
+                    font: "$md_title_large"
+                    foregroundColor: "md_primary"
+                    halign: "left"
+                    name: "artist"
+                    noWrap: "1"
+                    transparent: "1"
+                    valign: "center"
+                    zPosition: "2"
+      - row:
+          - cell: {}
+      - row:
+          # the album
+          - cell:
+              children:
+                - widget:
+                    font: "$md_body_large"
+                    foregroundColor: "md_on_surface_variant"
+                    halign: "left"
+                    name: "album"
+                    noWrap: "1"
+                    transparent: "1"
+                    valign: "center"
+                    zPosition: "2"
+      - row:
+          - cell: {}
+      - row:
+          # the details
+          - cell:
+              children:
+                - widget:
+                    font: "$md_body_medium"
+                    foregroundColor: "md_on_surface_variant"
+                    halign: "left"
+                    name: "details"
+                    noWrap: "1"
+                    transparent: "1"
+                    valign: "center"
+                    zPosition: "2"
+      - row:
+          - cell: {}
+      - row:
+          # the play state, shuffle and repeat
+          - cell:
+              children:
+                - table:
+                    columns: [300, "*", 330, 10, 360]
+                    rows: ["*"]
+                    body:
+                      - row:
+                          - cell:
+                              children:
+                                - widget:
+                                    font: "$md_body_medium"
+                                    foregroundColor: "md_tertiary"
+                                    halign: "left"
+                                    name: "status"
+                                    noWrap: "1"
+                                    size: "e,e"
+                                    transparent: "1"
+                                    valign: "center"
+                                    zPosition: "2"
+                          - cell: {}
+                          - cell:
+                              children:
+                                - widget:
+                                    font: "$md_body_medium"
+                                    foregroundColor: "md_on_surface_variant"
+                                    halign: "center"
+                                    name: "shuffle"
+                                    noWrap: "1"
+                                    size: "e,e"
+                                    transparent: "1"
+                                    valign: "center"
+                                    zPosition: "2"
+                          - cell: {}
+                          - cell:
+                              children:
+                                - widget:
+                                    font: "$md_body_medium"
+                                    foregroundColor: "md_on_surface_variant"
+                                    halign: "right"
+                                    name: "repeat"
+                                    noWrap: "1"
+                                    size: "e,e"
+                                    transparent: "1"
+                                    valign: "center"
+                                    zPosition: "2"
+      - row:
+          - cell: {}
+      - row:
+          # the position in the song: the track, the bar
+          - cell:
+              children:
+                - eLabel:
+                    backgroundColor: "md_surface_container_highest"
+                    cornerRadius: "$radius_bar_thick"
+                    zPosition: "2"
+                - widget:
+                    alphatest: "blend"
+                    cornerRadius: "$radius_bar_thick"
+                    foregroundColor: "md_primary"
+                    render: "Progress"
+                    source: "Service"
+                    transparent: "1"
+                    zPosition: "3"
+                    children:
+                      - convert:
+                          type: "COCServicePosition"
+                          text: "Position"
+      - row:
+          - cell: {}
+      - row:
+          # the position, the remaining time
+          - cell:
+              children:
+                - table:
+                    columns: [200, "*", 200]
+                    rows: ["*"]
+                    body:
+                      - row:
+                          - cell:
+                              children:
+                                - widget:
+                                    font: "$md_body_medium"
+                                    foregroundColor: "md_on_surface_variant"
+                                    halign: "left"
+                                    render: "Label"
+                                    size: "e,e"
+                                    source: "Service"
+                                    transparent: "1"
+                                    valign: "center"
+                                    zPosition: "2"
+                                    children:
+                                      - convert:
+                                          type: "COCServicePosition"
+                                          text: "Position"
+                          - cell: {}
+                          - cell:
+                              children:
+                                - widget:
+                                    font: "$md_body_medium"
+                                    foregroundColor: "md_on_surface_variant"
+                                    halign: "right"
+                                    render: "Label"
+                                    size: "e,e"
+                                    source: "Service"
+                                    transparent: "1"
+                                    valign: "center"
+                                    zPosition: "2"
+                                    children:
+                                      - convert:
+                                          type: "COCServicePosition"
+                                          text: "Remaining,Negate"
+      - row:
+          - cell: {}
+      - row:
+          # what comes next
+          - cell:
+              children:
+                - widget:
+                    font: "$md_body_medium"
+                    foregroundColor: "md_on_surface_variant"
+                    halign: "left"
+                    name: "next_title"
+                    noWrap: "1"
+                    transparent: "1"
+                    valign: "center"
+                    zPosition: "2"
+      - row:
+          - cell: {}
+      - row:
+          # the songs in the order they are played
+          - cell:
+              children:
+                - list:
+                    backgroundColorSelected: "$backgroundColorSelected"
+                    foregroundColorSelected: "$foregroundColorSelected"
+                    itemCornerRadiusSelected: "$radius_item"
+                    position: "0,0"
+                    size: "e,($height-445)/$list_item_height*$list_item_height"
+                    source: "list"
+                    zPosition: "3"
+                    converter: "COCTemplatedMultiContentEx"
+                    fonts: ["$md_body_large"]
+                    item:
+                      height: "$list_item_height"
+                      columns: ["$list_indent", 70, "20-$list_indent", "$width-800-90", "*"]
+                      body:
+                        - row:
+                            - cell: {}
+                            - cell:
+                                children:
+                                  - text: {flags: RT_VALIGN_CENTER, value: 0}
+                            - cell: {}
+                            - cell:
+                                children:
+                                  - text: {flags: RT_VALIGN_CENTER, value: 1}
+                            - cell: {}

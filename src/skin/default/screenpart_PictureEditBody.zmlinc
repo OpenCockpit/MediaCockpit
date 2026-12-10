@@ -1,0 +1,56 @@
+# What the screens of the picture editor have in common: the place of the picture, the picture, the line in the header and the toast.
+# The screen puts the picture into the body, in its own size.
+- param: {name: "width"}
+- param: {name: "height"}
+- table:
+    columns: ["$window_full_body_width"]
+    rows: ["$window_full_body_height"]
+    padding: "$window_full_body_x,0,$window_full_body_y,0"
+    body:
+      - row:
+          - cell:
+              children:
+                - widget:
+                    name: "body"
+                    size: "e,e"
+                    transparent: "1"
+                    zPosition: "-5"
+                - widget:
+                    name: "preview"
+                    size: "e,e"
+                    zPosition: "31"
+- table:
+    columns: [950]
+    rows: [36]
+    padding: "760,0,17,0"
+    body:
+      - row:
+          - cell:
+              children:
+                - widget:
+                    font: "$md_body_small"
+                    foregroundColor: "md_on_surface"
+                    halign: "right"
+                    name: "osd_info"
+                    noWrap: "1"
+                    transparent: "1"
+                    valign: "center"
+                    zPosition: "40"
+- table:
+    columns: [800]
+    rows: [52]
+    padding: "556,0,68,0"
+    body:
+      - row:
+          - cell:
+              children:
+                - widget:
+                    backgroundColor: "md_scrim"
+                    cornerRadius: "$radius_window"
+                    font: "$md_label_large"
+                    foregroundColor: "md_on_surface"
+                    halign: "center"
+                    name: "toast"
+                    size: "e,e"
+                    valign: "center"
+                    zPosition: "50"

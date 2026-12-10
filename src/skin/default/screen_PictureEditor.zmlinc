@@ -1,0 +1,86 @@
+screen:
+  backgroundColor: "md_transparent"
+  name: "PictureEditor"
+  resolution: "1920,1080"
+  children:
+    # The pictures. A screen with position fill shifts everything by 4,4 (the window is placed at 4,4): -4,-4 puts them on the whole screen.
+    # They are above every part of the full size window: while a slideshow runs they cover all of it, the screen is the picture.
+    # With the buttons shown the picture is smaller (it is placed in "body") and the header with the clock and the footer with
+    # the keys are visible, as in the other screens.
+    - table:
+        position: "-4,-4"
+        width: "1920"
+        height: "1080"
+        columns: ["*"]
+        rows: ["*"]
+        body:
+          - row:
+              - cell:
+                  children:
+                    - widget:
+                        name: "picture_background"
+                        size: "e,e"
+                        zPosition: "30"
+                    - widget:
+                        name: "picture"
+                        scaleFlags: "scaleCenter"
+                        size: "e,e"
+                        zPosition: "31"
+                    - widget:
+                        name: "image"
+                        size: "e,e"
+                        zPosition: "32"
+    - include:
+        file: "screenpart_Window"
+        position: "center"
+        width: "$window_full_width"
+        height: "$window_full_height"
+        window_inset_x: "$window_full_body_x"
+    - table:
+        columns: [1430]
+        rows: [36]
+        padding: "280,0,17,0"
+        body:
+          - row:
+              - cell:
+                  children:
+                    - widget:
+                        font: "$md_body_small"
+                        foregroundColor: "md_on_surface"
+                        name: "osd_info"
+                        noWrap: "1"
+                        transparent: "1"
+                        valign: "center"
+                        zPosition: "40"
+    # the place of the picture while the buttons are shown (read by the screen, nothing is drawn)
+    - table:
+        columns: ["$window_full_body_width"]
+        rows: ["$window_full_body_height"]
+        padding: "$window_full_body_x,0,$window_full_body_y,0"
+        body:
+          - row:
+              - cell:
+                  children:
+                    - widget:
+                        name: "body"
+                        size: "e,e"
+                        transparent: "1"
+                        zPosition: "-5"
+    - table:
+        columns: [800]
+        rows: [52]
+        padding: "556,0,68,0"
+        body:
+          - row:
+              - cell:
+                  children:
+                    - widget:
+                        backgroundColor: "md_scrim"
+                        cornerRadius: "$radius_window"
+                        font: "$md_label_large"
+                        foregroundColor: "md_on_surface"
+                        halign: "center"
+                        name: "toast"
+                        size: "e,e"
+                        valign: "center"
+                        zPosition: "50"

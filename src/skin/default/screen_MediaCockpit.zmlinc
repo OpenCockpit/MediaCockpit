@@ -1,0 +1,51 @@
+screen:
+  backgroundColor: "md_transparent"
+  name: "MediaCockpit"
+  resolution: "1920,1080"
+  children:
+    - include:
+        file: "screenpart_ScreenFull"
+        position: "0,0"
+        width: "$width"
+        height: "$height"
+        content: "screenpart_MediaCockpitBody"
+    - table:
+        width: "$width"
+        height: "$height"
+        columns: ["*"]
+        rows: [36, 96]
+        spacing: "0,15"
+        padding: "280,0,17,0"
+        body:
+          - row:
+              - cell:
+                  children:
+                    - widget:
+                        font: "$md_body_small"
+                        name: "osd_info"
+                        noWrap: "1"
+                        size: "1430,e"
+                        transparent: "1"
+                        valign: "center"
+                        zPosition: "21"
+          - row:
+              - cell:
+                  children:
+                    # a short message (Toast.py), over the tiles; wide and two lines high: some messages are long
+                    - table:
+                        columns: [1300]
+                        rows: ["*"]
+                        padding: "26,0"
+                        body:
+                          - row:
+                              - cell:
+                                  children:
+                                    - widget:
+                                        backgroundColor: "md_scrim"
+                                        cornerRadius: "$radius_window"
+                                        font: "$md_label_large"
+                                        foregroundColor: "md_on_surface"
+                                        halign: "center"
+                                        name: "toast"
+                                        valign: "center"
+                                        zPosition: "50"

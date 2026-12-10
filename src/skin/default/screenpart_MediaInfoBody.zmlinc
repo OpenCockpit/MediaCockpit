@@ -1,0 +1,55 @@
+# the information about a file: its thumbnail (or its icon) left, the list of the information right
+- param: {name: "width"}
+- param: {name: "height"}
+- table:
+    width: "$width"
+    height: "$height"
+    columns: ["*", 1332]
+    rows: ["*"]
+    body:
+      - row:
+          # the thumbnail, the icon
+          - cell:
+              children:
+                - table:
+                    columns: [150]
+                    rows: [150]
+                    padding: "100,0,100,0"
+                    body:
+                      - row:
+                          - cell:
+                              children:
+                                - widget:
+                                    name: "icon"
+                                    zPosition: "3"
+                - widget:
+                    name: "thumbnail"
+                    position: "0,0"
+                    size: "350,350"
+                    zPosition: "3"
+          # the information
+          - cell:
+              children:
+                - list:
+                    backgroundColorSelected: "$backgroundColorSelected"
+                    foregroundColorSelected: "$foregroundColorSelected"
+                    itemCornerRadiusSelected: "$radius_item"
+                    position: "0,0"
+                    size: "e,$height/$list_item_height*$list_item_height"
+                    source: "list"
+                    zPosition: "3"
+                    converter: "COCTemplatedMultiContentEx"
+                    fonts: ["$md_body_large"]
+                    item:
+                      height: "$list_item_height"
+                      columns: [300, 10, 1016, "*"]
+                      body:
+                        - row:
+                            - cell:
+                                children:
+                                  - text: {flags: RT_VALIGN_CENTER, value: 0}
+                            - cell: {}
+                            - cell:
+                                children:
+                                  - text: {flags: RT_VALIGN_CENTER, value: 1}
+                            - cell: {}

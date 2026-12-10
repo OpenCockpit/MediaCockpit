@@ -1,0 +1,228 @@
+# the tiles of the media: 3 rows of 5 (370 x 304 apart), each with its frame, its tile, its picture, its icon and its text
+- param: {name: "width"}
+- param: {name: "height"}
+- table:
+    width: "$width"
+    height: "$height"
+    columns: [370, 370, 370, 370, 370]
+    rows: [304, 304, 304]
+    body:
+      - row:
+          - for:
+              var: "$i"
+              values: [0, 1, 2, 3, 4]
+              body:
+                - cell:
+                    children:
+                      - table:
+                          columns: [330]
+                          rows: [280]
+                          padding: "25,0"
+                          body:
+                            - row:
+                                - cell:
+                                    children:
+                                      - widget:
+                                          cornerRadius: "$radius_tile"
+                                          name: "Frame$i"
+                                          zPosition: "2"
+                      - table:
+                          columns: [320]
+                          rows: [270]
+                          padding: "30,0,5,0"
+                          body:
+                            - row:
+                                - cell:
+                                    children:
+                                      - widget:
+                                          cornerRadius: "$radius_tile"
+                                          name: "Tile$i"
+                                          zPosition: "3"
+                      - table:
+                          columns: [150]
+                          rows: [150]
+                          padding: "115,0,40,0"
+                          body:
+                            - row:
+                                - cell:
+                                    children:
+                                      - widget:
+                                          alphatest: "blend"
+                                          backgroundColor: "#00000000"
+                                          name: "Icon$i"
+                                          transparent: "1"
+                                          zPosition: "4"
+                      - table:
+                          columns: [290]
+                          rows: [60]
+                          padding: "45,0,200,0"
+                          body:
+                            - row:
+                                - cell:
+                                    children:
+                                      - widget:
+                                          font: "$md_body_small"
+                                          halign: "center"
+                                          name: "Text$i"
+                                          transparent: "1"
+                                          valign: "center"
+                                          zPosition: "4"
+                      - table:
+                          columns: [304]
+                          rows: [254]
+                          padding: "38,0,13,0"
+                          body:
+                            - row:
+                                - cell:
+                                    children:
+                                      - widget:
+                                          cornerRadius: "$radius_tile_inner"
+                                          name: "Picture$i"
+                                          scale: "centerScaled"
+                                          zPosition: "5"
+      - row:
+          - for:
+              var: "$i"
+              values: [5, 6, 7, 8, 9]
+              body:
+                - cell:
+                    children:
+                      - table:
+                          columns: [330]
+                          rows: [280]
+                          padding: "25,0"
+                          body:
+                            - row:
+                                - cell:
+                                    children:
+                                      - widget:
+                                          cornerRadius: "$radius_tile"
+                                          name: "Frame$i"
+                                          zPosition: "2"
+                      - table:
+                          columns: [320]
+                          rows: [270]
+                          padding: "30,0,5,0"
+                          body:
+                            - row:
+                                - cell:
+                                    children:
+                                      - widget:
+                                          cornerRadius: "$radius_tile"
+                                          name: "Tile$i"
+                                          zPosition: "3"
+                      - table:
+                          columns: [150]
+                          rows: [150]
+                          padding: "115,0,40,0"
+                          body:
+                            - row:
+                                - cell:
+                                    children:
+                                      - widget:
+                                          alphatest: "blend"
+                                          backgroundColor: "#00000000"
+                                          name: "Icon$i"
+                                          transparent: "1"
+                                          zPosition: "4"
+                      - table:
+                          columns: [290]
+                          rows: [60]
+                          padding: "45,0,200,0"
+                          body:
+                            - row:
+                                - cell:
+                                    children:
+                                      - widget:
+                                          font: "$md_body_small"
+                                          halign: "center"
+                                          name: "Text$i"
+                                          transparent: "1"
+                                          valign: "center"
+                                          zPosition: "4"
+                      - table:
+                          columns: [304]
+                          rows: [254]
+                          padding: "38,0,13,0"
+                          body:
+                            - row:
+                                - cell:
+                                    children:
+                                      - widget:
+                                          cornerRadius: "$radius_tile_inner"
+                                          name: "Picture$i"
+                                          scale: "centerScaled"
+                                          zPosition: "5"
+      - row:
+          - for:
+              var: "$i"
+              values: [10, 11, 12, 13, 14]
+              body:
+                - cell:
+                    children:
+                      - table:
+                          columns: [330]
+                          rows: [280]
+                          padding: "25,0"
+                          body:
+                            - row:
+                                - cell:
+                                    children:
+                                      - widget:
+                                          cornerRadius: "$radius_tile"
+                                          name: "Frame$i"
+                                          zPosition: "2"
+                      - table:
+                          columns: [320]
+                          rows: [270]
+                          padding: "30,0,5,0"
+                          body:
+                            - row:
+                                - cell:
+                                    children:
+                                      - widget:
+                                          cornerRadius: "$radius_tile"
+                                          name: "Tile$i"
+                                          zPosition: "3"
+                      - table:
+                          columns: [150]
+                          rows: [150]
+                          padding: "115,0,40,0"
+                          body:
+                            - row:
+                                - cell:
+                                    children:
+                                      - widget:
+                                          alphatest: "blend"
+                                          backgroundColor: "#00000000"
+                                          name: "Icon$i"
+                                          transparent: "1"
+                                          zPosition: "4"
+                      - table:
+                          columns: [290]
+                          rows: [60]
+                          padding: "45,0,200,0"
+                          body:
+                            - row:
+                                - cell:
+                                    children:
+                                      - widget:
+                                          font: "$md_body_small"
+                                          halign: "center"
+                                          name: "Text$i"
+                                          transparent: "1"
+                                          valign: "center"
+                                          zPosition: "4"
+                      - table:
+                          columns: [304]
+                          rows: [254]
+                          padding: "38,0,13,0"
+                          body:
+                            - row:
+                                - cell:
+                                    children:
+                                      - widget:
+                                          cornerRadius: "$radius_tile_inner"
+                                          name: "Picture$i"
+                                          scale: "centerScaled"
+                                          zPosition: "5"
