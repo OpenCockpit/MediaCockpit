@@ -234,7 +234,7 @@
                     size: "e,($height-445)/$list_item_height*$list_item_height"
                     source: "list"
                     zPosition: "3"
-                    converter: "COCTemplatedMultiContentEx"
+                    converter: "TemplatedMultiContent"
                     fonts: ["$md_body_large"]
                     item:
                       height: "$list_item_height"

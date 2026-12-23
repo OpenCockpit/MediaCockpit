@@ -211,7 +211,7 @@
 		<widget name="icon" position="222,246" size="150,150" zPosition="3"/>
 		<widget name="thumbnail" position="122,146" size="350,350" zPosition="3"/>
 		<widget backgroundColor="md_surface" backgroundColorSelected="md_inverse_surface" enableWrapAround="1" foregroundColor="md_on_surface" foregroundColorSelected="md_inverse_on_surface" itemCornerRadiusSelected="12" position="466,146" render="Listbox" scrollbarMode="showOnDemand" scrollbarSliderBorderColor="md_on_surface" scrollbarSliderBorderWidth="1" scrollbarSliderForegroundColor="md_on_surface_variant" scrollbarWidth="5" selectionFrame="none" size="1332,765" source="list" transparent="1" zPosition="3">
-			<convert type="COCTemplatedMultiContentEx">
+			<convert type="TemplatedMultiContent">
 			{
 				"template": [
 					MultiContentEntryText(pos=(0,0), size=(300,45), flags=RT_VALIGN_CENTER, text=0),
@@ -254,7 +254,7 @@
 		</widget>
 		<widget font="Roboto;28" foregroundColor="md_on_surface_variant" halign="left" name="next_title" noWrap="1" position="826,476" size="1068,40" transparent="1" valign="center" zPosition="2"/>
 		<widget backgroundColor="md_surface" backgroundColorSelected="md_inverse_surface" enableWrapAround="1" foregroundColor="md_on_surface" foregroundColorSelected="md_inverse_on_surface" itemCornerRadiusSelected="12" position="826,531" render="Listbox" scrollbarMode="showOnDemand" scrollbarSliderBorderColor="md_on_surface" scrollbarSliderBorderWidth="1" scrollbarSliderForegroundColor="md_on_surface_variant" scrollbarWidth="5" selectionFrame="none" size="1068,450" source="list" transparent="1" zPosition="3">
-			<convert type="COCTemplatedMultiContentEx">
+			<convert type="TemplatedMultiContent">
 			{
 				"template": [
 					MultiContentEntryText(pos=(10,0), size=(70,45), flags=RT_VALIGN_CENTER, text=0),
