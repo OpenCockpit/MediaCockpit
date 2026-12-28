@@ -1,0 +1,593 @@
+# Signed-off-by: Dario Croci <spaeleus@croci.org>
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: MediaCockpit\n"
+"POT-Creation-Date: 2022-02-11 13:41+0100\n"
+"PO-Revision-Date: 2022-10-10 15:42+0200\n"
+"Last-Translator: Dario Croci <spaeleus@croci.org>\n"
+"Language-Team: Dario Croci <spaeleus@croci.org>\n"
+"Language: it_IT\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Poedit 3.1.1\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-SearchPath-0: .\n"
+
+msgid "Plugin"
+msgstr "Plugin"
+
+msgid "Version"
+msgstr "Versione"
+
+msgid "Copyright"
+msgstr "Copyright"
+
+msgid "License"
+msgstr "Licenza"
+
+msgid "End"
+msgstr "Fine"
+
+msgid "Stop playback"
+msgstr "Arrestare la riproduzione"
+
+msgid "Skip forward"
+msgstr "Skip avanti"
+
+msgid "Skip backward"
+msgstr "Skip indietro"
+
+msgid "EPG Info"
+msgstr "Info EPG"
+
+msgid "Do you want to resume playback at position: %d:%02d:%02d?"
+msgstr "Riprendere la riproduzione dalla posizione %d:%02d:%02d?"
+
+msgid "Cancel"
+msgstr "Annullare"
+
+msgid "Setup"
+msgstr "Impostazioni"
+
+msgid "Bookmarks"
+msgstr "Segnalibri"
+
+msgid "Select directory"
+msgstr "Selezionare una directory"
+
+msgid "Close"
+msgstr "Chiudere"
+
+msgid "Continue in background"
+msgstr "Continua in background"
+
+msgid "Cancelling, please wait"
+msgstr "Annullamento in corso, attendere"
+
+msgid "Processing"
+msgstr "Elaborazione in corso"
+
+msgid "of"
+msgstr "di"
+
+msgid "Done"
+msgstr "Fatto"
+
+msgid "Cancelled"
+msgstr "Cancellato"
+
+msgid "Please wait"
+msgstr "Attendere"
+
+msgid "min"
+msgstr "min"
+
+msgid "About"
+msgstr "Informazioni"
+
+msgid "None"
+msgstr "Nessuna"
+
+msgid "beginning"
+msgstr "All'inizio"
+
+msgid "first mark"
+msgstr "Primo contrassegno"
+
+msgid "event start"
+msgstr "Inizio evento"
+
+msgid "Sort"
+msgstr "Ordinare"
+
+msgid "Select the list sort mode."
+msgstr "Selezionare l'ordinamento elenco."
+
+msgid "Show parent directory tile"
+msgstr "Mostrare la casella della directory padre"
+
+msgid "Should a tile be displayed for navigation to the parent directory?"
+msgstr "Mostrare una casella per la navigazione verso la directory padre?"
+
+msgid "Tile selection size offset"
+msgstr "Offset dimensioni selezione casella"
+
+msgid "Select the tile selection size offset."
+msgstr "Selezionare l'offset delle dimensioni selezione casella."
+
+msgid "Tile selection font offset"
+msgstr "Offset carattere casella selezionata"
+
+msgid "Select the tile selection font offset."
+msgstr "Selezionare l'offset caratteri della casella selezionata."
+
+msgid "Tile selection frame"
+msgstr "Cornice selezione casella"
+
+msgid "Should a tile selection frame be displayed?"
+msgstr "Visualizzare una cornice di selezione caselle?"
+
+msgid "Create thumbnails"
+msgstr "Creare miniature"
+
+msgid "Should thumbnails be created automatically?"
+msgstr "Creare automaticamente le miniature?"
+
+msgid "Select the duration for the display of a slide."
+msgstr "Selezionare il tempo di visualizzazione di una diapositiva nelle presentazioni."
+
+msgid "Animation"
+msgstr "Animazione"
+
+msgid "Should slideshows be run in an endless loop?"
+msgstr "Eseguire le presentazioni in un loop infinito?"
+
+msgid "Resume video at last position"
+msgstr "Riprendere dall'ultima posizione"
+
+msgid "Select whether video should be resumed at last stop position."
+msgstr "Determinare se il video debba essere fatto ripartire dall'ultima posizione."
+
+msgid "Video start at"
+msgstr "Avviare il video a"
+
+msgid "Select at which position video is started at."
+msgstr "Determinate da quale posizione il video debba essere avviato."
+
+msgid "MediaCockpit"
+msgstr "MediaCockpit"
+
+msgid "Loading"
+msgstr "Caricamento in corso"
+
+msgid "Play/Pause"
+msgstr "Play/Pausa"
+
+msgid "Slideshow"
+msgstr "Proiezione"
+
+msgid "Previous page"
+msgstr "Pagina precedente"
+
+msgid "Next page"
+msgstr "Pagina successiva"
+
+msgid "Next picture"
+msgstr "Immagine successiva"
+
+msgid "Previous picture"
+msgstr "Immagine precedente"
+
+msgid "Previous row"
+msgstr "Riga precedente"
+
+msgid "Next row"
+msgstr "Riga successiva"
+
+msgid "Ok"
+msgstr "Ok"
+
+msgid "Information"
+msgstr "Informazione"
+
+msgid "Context menu"
+msgstr "Menu contestuale"
+
+msgid "Delete file"
+msgstr "Rimuovere file"
+
+msgid "Exit"
+msgstr "Uscire"
+
+msgid "Home"
+msgstr "Home"
+
+msgid "Previous directory"
+msgstr "Directory precedente"
+
+msgid "Do you really want to delete the file?"
+msgstr "Rimuovere il file?"
+
+msgid "Thumbnail"
+msgstr "Miniatura"
+
+msgid "Media Infos"
+msgstr "Info media"
+
+msgid "Directory"
+msgstr "Directory"
+
+msgid "Filename"
+msgstr "Nome file"
+
+msgid "Date"
+msgstr "Data"
+
+msgid "unknown"
+msgstr "Sconosciuto"
+
+msgid "not defined"
+msgstr "Non definito"
+
+msgid "Model"
+msgstr "Modello"
+
+msgid "Producer"
+msgstr "Produttore"
+
+msgid "Time"
+msgstr "Orario"
+
+msgid "Width"
+msgstr "Larghezza"
+
+msgid "Height"
+msgstr "Altezza"
+
+msgid "Orientation"
+msgstr "Orientamento"
+
+msgid "Flash"
+msgstr "Flash"
+
+msgid "Metering Mode"
+msgstr "Modalità di misurazione"
+
+msgid "ISO Speed Rating"
+msgstr "Valutazione velocità ISO"
+
+msgid "Photographic Sensitivity"
+msgstr "Sensibilità fotografica"
+
+msgid "Exposure Program"
+msgstr "Programma di esposizione"
+
+msgid "Software"
+msgstr "Software"
+
+msgid "GPS Altitude"
+msgstr "Altitudine GPS"
+
+msgid "GPS Latitude"
+msgstr "Latitudine GPS"
+
+msgid "GPS Longitude"
+msgstr "Longitudine GPS"
+
+msgid "Exif Version"
+msgstr "Versione Exif"
+
+msgid "Stop video/slideshow"
+msgstr "Stop video/presentazione"
+
+msgid "Rotate picture"
+msgstr "Ruotare l'immagine"
+
+msgid "Toggle transition"
+msgstr "Commutare transizione"
+
+msgid "Rotating picture..."
+msgstr "Rotazione immagine in corso..."
+
+msgid "File"
+msgstr "File"
+
+msgid "Path"
+msgstr "Percorso"
+
+msgid "not mounted"
+msgstr "non montato"
+
+msgid "Page"
+msgstr "Pagina"
+
+msgid "Pictures, Movies, and Slideshows"
+msgstr "Immagini, filmati e presentazioni"
+
+msgid "Load cache directory"
+msgstr "Caricare directory cache"
+
+msgid "Can't load directory because it is not mounted."
+msgstr "Impossibile caricare la directory perché non è montata."
+
+msgid "Menu"
+msgstr "Menu"
+
+msgid "Start of list"
+msgstr "Inizio elenco"
+
+msgid "Show load progress"
+msgstr "Mostrare avanzamento caricamento"
+
+msgid "Input"
+msgstr "Input"
+
+msgid "Toggle Transition"
+msgstr "Commutare transizione"
+
+msgid "Toggle buttons"
+msgstr "Commutare pulsanti"
+
+msgid "End of slideshow"
+msgstr "Fine della presentazione"
+
+msgid "Video cannot be played"
+msgstr "Impossibile riprodurre il video"
+
+msgid "Transition duration"
+msgstr "Durata della transizione"
+
+msgid "Select the duration of the transition between two slides (PicAniCockpit)."
+msgstr "Selezionare la durata della transizione tra due diapositive (PicAniCockpit)."
+
+msgid "Transition quality"
+msgstr "Qualità della transizione"
+
+msgid "Select the transition quality. A higher quality needs more memory and preparation time (PicAniCockpit)."
+msgstr "Selezionare la qualità della transizione. Una qualità più alta richiede più memoria e tempo di preparazione (PicAniCockpit)."
+
+msgid "Ken Burns effect"
+msgstr "Effetto Ken Burns"
+
+msgid "Should pictures slowly zoom while they are shown (PicAniCockpit)?"
+msgstr "Le immagini devono ingrandirsi lentamente mentre vengono mostrate (PicAniCockpit)?"
+
+msgid "low"
+msgstr "bassa"
+
+msgid "normal"
+msgstr "normale"
+
+msgid "high"
+msgstr "alta"
+
+msgid "none"
+msgstr "nessuna"
+
+msgid "Transitions need PicAniCockpit"
+msgstr "Le transizioni richiedono PicAniCockpit"
+
+msgid "%d entries of the playlist are not in the cache yet. Open the playlist again to add more, or load their directory with the yellow key."
+msgstr "%d voci della playlist non sono ancora nella cache. Aprire di nuovo la playlist per aggiungerne altre, oppure caricare la loro directory con il tasto giallo."
+
+msgid "The file is not available."
+msgstr "Il file non è disponibile."
+
+msgid "There is no picture or video in the folder."
+msgstr "Nella cartella non ci sono immagini né video."
+
+msgid "Unavailable"
+msgstr "Non disponibile"
+
+msgid "Load the following directory into the cache?"
+msgstr "Caricare la seguente directory nella cache?"
+
+msgid "This directory only"
+msgstr "Solo questa directory"
+
+msgid "This directory and all its subdirectories"
+msgstr "Questa directory e tutte le sottodirectory"
+
+msgid "Manual sort"
+msgstr "Ordinamento manuale"
+
+msgid "Move backward"
+msgstr "Sposta indietro"
+
+msgid "Move forward"
+msgstr "Sposta avanti"
+
+msgid "Move file backward"
+msgstr "Sposta il file indietro"
+
+msgid "Move file forward"
+msgstr "Sposta il file avanti"
+
+msgid "This is the first file."
+msgstr "Questo è il primo file."
+
+msgid "This is the last file."
+msgstr "Questo è l'ultimo file."
+
+msgid "The order cannot be stored: %s"
+msgstr "Impossibile salvare l'ordine: %s"
+
+msgid "Sort mode set to manual sort."
+msgstr "Ordinamento impostato su manuale."
+
+msgid "Press the red key to leave MediaCockpit."
+msgstr "Premere il tasto rosso per uscire da MediaCockpit."
+
+msgid "Delete"
+msgstr "Elimina"
+
+msgid "Rotate"
+msgstr "Ruota"
+
+msgid "Turn 90°"
+msgstr "Ruota di 90°"
+
+msgid "Crop"
+msgstr "Ritaglia"
+
+msgid "Delete picture"
+msgstr "Elimina immagine"
+
+msgid "Rotate picture by 90 degrees"
+msgstr "Ruota l'immagine di 90 gradi"
+
+msgid "Crop picture"
+msgstr "Ritaglia immagine"
+
+msgid "This kind of picture cannot be edited"
+msgstr "Questo tipo di immagine non può essere modificato"
+
+msgid "Delete this picture?"
+msgstr "Eliminare questa immagine?"
+
+msgid "The picture could not be deleted"
+msgstr "Impossibile eliminare l'immagine"
+
+msgid "Save"
+msgstr "Salva"
+
+msgid "Reset"
+msgstr "Ripristina"
+
+msgid "Saving picture..."
+msgstr "Salvataggio dell'immagine..."
+
+msgid "The picture could not be saved"
+msgstr "Impossibile salvare l'immagine"
+
+msgid "Cut corners"
+msgstr "Taglia gli angoli"
+
+msgid "Rotate clockwise"
+msgstr "Ruota in senso orario"
+
+msgid "Rotate counterclockwise"
+msgstr "Ruota in senso antiorario"
+
+msgid "Cut away the empty corners"
+msgstr "Taglia gli angoli vuoti"
+
+msgid "Angle"
+msgstr "Angolo"
+
+msgid "Frame"
+msgstr "Cornice"
+
+msgid "Smaller frame"
+msgstr "Cornice più piccola"
+
+msgid "Bigger frame"
+msgstr "Cornice più grande"
+
+msgid "Move frame left"
+msgstr "Sposta la cornice a sinistra"
+
+msgid "Move frame right"
+msgstr "Sposta la cornice a destra"
+
+msgid "Move frame up"
+msgstr "Sposta la cornice in alto"
+
+msgid "Move frame down"
+msgstr "Sposta la cornice in basso"
+
+msgid "on"
+msgstr "attivo"
+
+msgid "off"
+msgstr "disattivo"
+
+msgid "A bookmark cannot be deleted."
+msgstr "Un segnalibro non può essere eliminato."
+
+msgid "Do you really want to delete the folder and everything in it?"
+msgstr "Vuoi davvero eliminare la cartella e tutto il suo contenuto?"
+
+msgid "The folder could not be deleted."
+msgstr "Impossibile eliminare la cartella."
+
+msgid "Date, oldest first"
+msgstr "Data, prima i più vecchi"
+
+msgid "Date, newest first"
+msgstr "Data, prima i più recenti"
+
+msgid "Name A-Z"
+msgstr "Nome A-Z"
+
+msgid "Name Z-A"
+msgstr "Nome Z-A"
+
+msgid "Remove from playlist"
+msgstr "Rimuovi dalla playlist"
+
+msgid "Add to playlist"
+msgstr "Aggiungi alla playlist"
+
+msgid "New playlist..."
+msgstr "Nuova playlist..."
+
+msgid "Name of the new playlist"
+msgstr "Nome della nuova playlist"
+
+msgid "Added to %s."
+msgstr "Aggiunto a %s."
+
+msgid "Already in %s."
+msgstr "Già presente in %s."
+
+msgid "Removed from the playlist."
+msgstr "Rimosso dalla playlist."
+
+msgid "The playlist cannot be written: %s"
+msgstr "Impossibile scrivere la playlist: %s"
+
+msgid "This name cannot be used."
+msgstr "Questo nome non può essere usato."
+
+msgid "A playlist with this name exists already."
+msgstr "Esiste già una playlist con questo nome."
+
+msgid "The entry is not in the playlist."
+msgstr "La voce non è nella playlist."
+
+msgid "Infobar/Play"
+msgstr ""
+
+msgid "Do you want to resume this playback?"
+msgstr ""
+
+msgid "Resume position at %s"
+msgstr ""
+
+msgid "File operation(s)"
+msgstr ""
+
+msgid "Remaining files"
+msgstr ""
+
+msgid "No file operation in process"
+msgstr ""
+
+msgid "File Task"
+msgstr ""
+
+msgid "Deleting"
+msgstr ""
+
+msgid "Moving"
+msgstr ""
+
+msgid "Copying"
+msgstr ""
+
+msgid "FSTrim"
+msgstr ""
