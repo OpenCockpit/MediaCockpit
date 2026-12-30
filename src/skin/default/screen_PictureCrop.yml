@@ -10,8 +10,6 @@ screen:
         window_inset_x: "$window_full_body_x"
     - include:
         file: "screenpart_PictureEditBody"
-        position: "0,0"
-        size: "$size"
     # The frame of the crop: the dimmed picture outside of it, and its border. The screen moves and resizes them.
     - widget:
         backgroundColor: "md_scrim"

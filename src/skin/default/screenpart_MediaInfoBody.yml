@@ -31,7 +31,7 @@
                     backgroundColorSelected: "$backgroundColorSelected"
                     foregroundColorSelected: "$foregroundColorSelected"
                     itemCornerRadiusSelected: "$radius_item"
-                    size: "e,$height/$list_item_height*$list_item_height"
+                    size: "100%,$height/$list_item_height*$list_item_height"
                     source: "list"
                     zPosition: "3"
                     converter: "TemplatedMultiContent"

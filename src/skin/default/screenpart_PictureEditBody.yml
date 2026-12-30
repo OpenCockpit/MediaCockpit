@@ -11,12 +11,10 @@
               children:
                 - widget:
                     name: "body"
-                    size: "e,e"
                     transparent: "1"
                     zPosition: "-5"
                 - widget:
                     name: "preview"
-                    size: "e,e"
                     zPosition: "31"
 - table:
     columns: [950]
@@ -50,6 +48,5 @@
                     foregroundColor: "md_on_surface"
                     halign: "center"
                     name: "toast"
-                    size: "e,e"
                     valign: "center"
                     zPosition: "50"

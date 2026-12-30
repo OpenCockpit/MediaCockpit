@@ -10,5 +10,3 @@ screen:
         window_inset_x: "$window_full_body_x"
     - include:
         file: "screenpart_PictureEditBody"
-        position: "0,0"
-        size: "$size"

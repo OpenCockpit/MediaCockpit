@@ -18,16 +18,13 @@ screen:
                   children:
                     - widget:
                         name: "picture_background"
-                        size: "e,e"
                         zPosition: "30"
                     - widget:
                         name: "picture"
                         scaleFlags: "scaleCenter"
-                        size: "e,e"
                         zPosition: "31"
                     - widget:
                         name: "image"
-                        size: "e,e"
                         zPosition: "32"
     - include:
         file: "screenpart_Window"
@@ -61,7 +58,6 @@ screen:
                   children:
                     - widget:
                         name: "body"
-                        size: "e,e"
                         transparent: "1"
                         zPosition: "-5"
     - table:
@@ -79,6 +75,5 @@ screen:
                         foregroundColor: "md_on_surface"
                         halign: "center"
                         name: "toast"
-                        size: "e,e"
                         valign: "center"
                         zPosition: "50"
